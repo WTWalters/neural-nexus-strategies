@@ -1,50 +1,33 @@
-// Path: neural_nexus_frontend/src/app/layout.tsx
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/ui/BackToTop";
-import TrackingProvider from "@/components/providers/TrackingProvider";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { SITE } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Neural Nexus Strategies",
-  description: "Data and AI Consulting Services",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.png",
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: "%s | Neural Nexus Strategies" },
+  description: SITE.description,
+  icons: { icon: "/favicon.svg", apple: "/favicon.png" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+    url: SITE.url,
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        {/* Resource hints for performance */}
-        <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-        {/* Prefetch critical pages */}
-        <link rel="prefetch" href="/insights" />
-        <link rel="prefetch" href="/services" />
-        <link rel="prefetch" href="/case-studies" />
-      </head>
-      <body className={inter.className}>
-        <TrackingProvider>
-          <div className="min-h-screen flex flex-col">
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-            <BackToTop />
-          </div>
-        </TrackingProvider>
+      <body className={`${inter.className} flex min-h-screen flex-col bg-navy-900 text-slate-300 antialiased`}>
+        <Header />
+        <main className="flex-grow">{children}</main>
+        <Footer />
       </body>
     </html>
   );

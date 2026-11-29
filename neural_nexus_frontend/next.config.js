@@ -1,24 +1,9 @@
-// Path: neural_nexus_frontend/next.config.js
+// Static export: `next build` writes plain HTML/CSS/JS to ./out, served by `serve`.
+// No Node server, no API routes, no backend.
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
-  images: {
-    domains: ["res.cloudinary.com"],
-    unoptimized: true,
-  },
-  rewrites: async () => {
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${
-          process.env.NEXT_PUBLIC_API_URL ||
-          "https://nns-backend-production.up.railway.app"
-        }/api/:path*`,
-      },
-    ];
-  },
-  eslint: { ignoreDuringBuilds: true },
-  typescript: { ignoreBuildErrors: true },
+  output: "export",
+  images: { unoptimized: true },
 };
 
 module.exports = nextConfig;
