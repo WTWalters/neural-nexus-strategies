@@ -10,9 +10,10 @@ const nextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination:
-          process.env.NEXT_PUBLIC_API_URL + "/:path*" ||
-          "https://nns-backend-production.up.railway.app/api/:path*",
+        destination: `${
+          process.env.NEXT_PUBLIC_API_URL ||
+          "https://nns-backend-production.up.railway.app"
+        }/api/:path*`,
       },
     ];
   },

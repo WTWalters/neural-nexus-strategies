@@ -5,16 +5,29 @@ import { Logo } from "@/components/ui/logo";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer className="bg-gray-900 py-16">
+      <div className="container mx-auto px-8">
+        <div className="grid lg:grid-cols-4 gap-12 lg:gap-8 mb-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-1">
+            <Link href="/" className="text-white font-bold text-lg">
+              Neural Nexus Strategies
+            </Link>
+            <p className="text-gray-400 mt-4 text-sm">
+              Data readiness for AI success.
+            </p>
+          </div>
+
+          {/* Services */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Services</h3>
-            <ul className="space-y-2">
+            <h4 className="text-xs font-semibold tracking-[0.1em] uppercase text-gray-400 mb-4">
+              Services
+            </h4>
+            <ul className="space-y-3">
               <li>
                 <Link
                   href="/services/fractional-cdo"
-                  className="hover:text-blue-400"
+                  className="text-gray-300 hover:text-white transition-colors"
                 >
                   Fractional CDO
                 </Link>
@@ -22,7 +35,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services/data-strategy"
-                  className="hover:text-blue-400"
+                  className="text-gray-300 hover:text-white transition-colors"
                 >
                   Data Strategy
                 </Link>
@@ -30,62 +43,73 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services/ai-readiness"
-                  className="hover:text-blue-400"
+                  className="text-gray-300 hover:text-white transition-colors"
                 >
                   AI Readiness
                 </Link>
               </li>
             </ul>
           </div>
+
+          {/* Company */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Resources</h3>
-            <ul className="space-y-2">
+            <h4 className="text-xs font-semibold tracking-[0.1em] uppercase text-gray-400 mb-4">
+              Company
+            </h4>
+            <ul className="space-y-3">
               <li>
-                <Link href="/blog" className="hover:text-blue-400">
-                  Blog
+                <Link href="/about" className="text-gray-300 hover:text-white transition-colors">
+                  About
                 </Link>
               </li>
               <li>
-                <Link href="/case-studies" className="hover:text-blue-400">
-                  Case Studies
+                <Link href="/insights" className="text-gray-300 hover:text-white transition-colors">
+                  Insights
                 </Link>
               </li>
               <li>
-                <Link href="/resources" className="hover:text-blue-400">
-                  Downloads
+                <Link href="/contact" className="text-gray-300 hover:text-white transition-colors">
+                  Contact
                 </Link>
               </li>
             </ul>
           </div>
+
+          {/* Connect */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Company</h3>
-            <ul className="space-y-2">
+            <h4 className="text-xs font-semibold tracking-[0.1em] uppercase text-gray-400 mb-4">
+              Connect
+            </h4>
+            <ul className="space-y-3">
               <li>
-                <Link href="/about" className="hover:text-blue-400">
-                  About Us
-                </Link>
+                <a
+                  href="https://www.linkedin.com/in/whitwalters/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-white transition-colors"
+                >
+                  LinkedIn (Whit)
+                </a>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-blue-400">
-                  Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/careers" className="hover:text-blue-400">
-                  Careers
-                </Link>
+                <a
+                  href="https://www.linkedin.com/in/jaywswartz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-white transition-colors"
+                >
+                  LinkedIn (Jay)
+                </a>
               </li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-gray-800 mt-8 pt-8 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Logo width={30} height={30} showAnimation={false} />
-            <p>
-              &copy; {new Date().getFullYear()} Neural Nexus Strategies. All
-              rights reserved.
-            </p>
-          </div>
+
+        {/* Bottom */}
+        <div className="border-t border-gray-800 pt-8">
+          <p className="text-gray-500 text-sm">
+            © 2026 Neural Nexus Strategies. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

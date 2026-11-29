@@ -4,12 +4,15 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { formatDate } from "@/lib/utils";
 import { BlogPost } from "@/types/blog"; // Updated import path
 import { cn } from "@/lib/utils";
 import { BlogImage } from "./blog-image";
 import { trackBlogEvent } from "@/lib/analytics";
 import { useState } from "react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { scaleOnHover } from "@/lib/animations";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -18,6 +21,7 @@ interface BlogCardProps {
 
 export function BlogCard({ post, featured = false }: BlogCardProps) {
   const [hasImageError, setHasImageError] = useState(false);
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
 
   const handleImageError = () => {
     setHasImageError(true);
@@ -50,9 +54,14 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
   const formattedDate = formatDate(publicationDate);
 
   return (
-    <article
+    <motion.article
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      {...scaleOnHover}
       className={cn(
-        "group relative flex flex-col bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow",
+        "group relative flex flex-col bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-all duration-300",
         featured && "md:col-span-2",
       )}
     >
@@ -111,12 +120,15 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
             onClick={handleClick}
           >
             Read More
-            <svg
-              className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
+            <motion.svg
+              className="w-4 h-4 ml-2"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
               aria-hidden="true"
+              animate={{ x: 0 }}
+              whileHover={{ x: 4 }}
+              transition={{ duration: 0.2 }}
             >
               <path
                 strokeLinecap="round"
@@ -124,10 +136,10 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
                 strokeWidth={2}
                 d="M9 5l7 7-7 7"
               />
-            </svg>
+            </motion.svg>
           </Link>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

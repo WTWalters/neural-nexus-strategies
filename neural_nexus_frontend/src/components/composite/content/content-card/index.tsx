@@ -2,9 +2,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
+import { SkeletonCard } from "@/components/ui/skeleton";
 import type { ContentCardProps, CardAspectRatio } from "./types";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { scaleOnHover } from "@/lib/animations";
 
 const aspectRatioClasses: Record<CardAspectRatio, string> = {
   square: "aspect-square",
@@ -33,17 +38,30 @@ export const ContentCard = ({
   children,
   ...props
 }: ContentCardProps) => {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
+
+  // Show skeleton when loading
+  if (isLoading) {
+    return <SkeletonCard className={className} />;
+  }
+
   const content = (
-    <Card
-      className={cn(
-        "overflow-hidden",
-        variantClasses[variant],
-        hover && !isLoading && "hover:border-border/80",
-        isLoading && "animate-pulse",
-        className,
-      )}
-      {...props}
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      {...(hover && !isLoading ? scaleOnHover : {})}
     >
+      <Card
+        className={cn(
+          "overflow-hidden transition-all duration-300",
+          variantClasses[variant],
+          hover && "hover:border-border/80 hover:shadow-lg",
+          className,
+        )}
+        {...props}
+      >
       {image && (
         <div
           className={cn(
@@ -52,10 +70,13 @@ export const ContentCard = ({
             aspectRatioClasses[image.aspectRatio || "video"], // Added fallback to 'video'
           )}
         >
-          <img
+          <Image
             src={image.src}
             alt={image.alt}
-            className="object-cover w-full h-full"
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            loading="lazy"
           />
         </div>
       )}
@@ -80,6 +101,7 @@ export const ContentCard = ({
 
       {footer && <div className="border-t p-4 bg-muted/50">{footer}</div>}
     </Card>
+    </motion.div>
   );
 
   if (href) {

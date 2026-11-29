@@ -11,7 +11,7 @@ export interface CaseStudy {
   client_name: string;
   challenge: string;
   solution: string;
-  results: Record<string, string>; // More specific than 'any'
+  results: Record<string, any>; // Can be string, number, or nested objects
   implementation_timeline: string;
   testimonial?: string;
   excerpt?: string;

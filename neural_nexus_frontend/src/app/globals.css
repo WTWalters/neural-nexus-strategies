@@ -2,6 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Import animation utilities */
+@import '../styles/animations.css';
+
+/* Smooth scroll behavior with accessibility support */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus management for smooth scroll targets */
+[id] {
+  scroll-margin-top: 100px; /* Account for fixed header */
+}
+
+/* Ensure smooth scrolling on all browsers */
+@supports (scroll-behavior: smooth) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 :root {
   /* Base Colors */
   --white: #ffffff;

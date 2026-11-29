@@ -7,6 +7,25 @@ import Script from "next/script";
 import type { Metadata } from "next";
 
 // Dynamic imports for client components
+const NeuralHero = dynamic(
+  () => import("@/components/marketing/home/NeuralHero"),
+  {
+    ssr: false,
+    loading: () => <div className="animate-pulse h-screen bg-gray-900" />,
+  },
+);
+
+
+const FounderSpotlight = dynamic(
+  () => import("@/components/marketing/home/FounderSpotlight"),
+  {
+    ssr: false,
+    loading: () => <div className="animate-pulse h-96 bg-white" />,
+  },
+);
+
+// Below-the-fold components with lazy loading
+
 const NewsletterBanner = dynamic(
   () => import("@/components/marketing/newsletter/NewsletterBanner"),
   {
@@ -23,63 +42,42 @@ const FeaturedInsight = dynamic(
   },
 );
 
-const EnhancedFeaturesSection = dynamic(
-  () => import("@/components/marketing/home/enhanced-features-section"),
+const ServicesOverview = dynamic(
+  () => import("@/components/marketing/home/ServicesOverview"),
   {
     ssr: false,
     loading: () => <div className="animate-pulse h-96 bg-gray-50" />,
   },
 );
 
-const AnimatedMetrics = dynamic(
-  () => import("@/components/marketing/home/AnimatedMetrics"),
+// Heavy component - lazy load with intersection observer
+const CTASection = dynamic(
+  () => import("@/components/marketing/home/CTASection"),
   {
     ssr: false,
-    loading: () => (
-      <div className="animate-pulse h-24 bg-gray-100 rounded-lg" />
-    ),
+    loading: () => <div className="animate-pulse h-32 bg-gray-900" />,
   },
 );
 
-const GeometricPatterns = dynamic(
-  () => import("@/components/marketing/home/GeometricPatterns"),
-  {
-    ssr: false,
-    loading: () => <div className="animate-pulse h-full bg-primary-50" />,
-  },
-);
-
-const BookDiscoveryButton = dynamic(
-  () =>
-    import("@/components/features/booking/BookDiscoveryButton").then(
-      (mod) => mod.BookDiscoveryButton,
-    ),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="animate-pulse h-12 w-48 bg-primary-100 rounded-md" />
-    ),
-  },
-);
 
 export const metadata: Metadata = {
-  title: "Neural Nexus Strategies | Expert Data Leadership & AI Innovation",
+  title: "Neural Nexus Strategies | Data Readiness for AI Success",
   description:
-    "Transform your organization with strategic data leadership and AI innovation. Expert Fractional CDO services, data strategy consulting, and AI implementation guidance.",
+    "Most AI initiatives fail because the data isn't ready. We help organizations assess their data foundation, fix what's broken, and build the infrastructure AI requires.",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://neuralnexusstrategies.ai",
     siteName: "Neural Nexus Strategies",
-    title: "Expert Data Leadership & AI Innovation | Neural Nexus Strategies",
+    title: "Data Readiness for AI Success | Neural Nexus Strategies",
     description:
-      "Transform your organization with strategic data leadership. Fractional CDO services, data strategy, and AI implementation for forward-thinking enterprises.",
+      "AI doesn't work without data. We help organizations build the foundation that makes AI actually deliver.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Expert Data Leadership & AI Innovation",
+    title: "Data Readiness for AI Success",
     description:
-      "Transform your organization with strategic data leadership and AI innovation.",
+      "AI doesn't work without data. We help organizations build the foundation that makes AI actually deliver.",
   },
   alternates: {
     canonical: "https://neuralnexusstrategies.ai",
@@ -111,6 +109,15 @@ const schemaData = {
   },
 };
 
+// Performance monitoring component (client-side only)
+const PerformanceMonitor = dynamic(
+  () => import("@/components/dev/PerformanceMonitor"),
+  {
+    ssr: false,
+    loading: () => null,
+  },
+);
+
 export default function Home() {
   return (
     <>
@@ -128,68 +135,43 @@ export default function Home() {
           __html: JSON.stringify(schemaData.website),
         }}
       />
-      <main className="min-h-screen relative bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-        {/* Container for patterns with specific z-index */}
-        <div className="absolute inset-0 overflow-hidden z-0">
+      <main>
+        {/* Hero Section */}
+        <section id="hero">
           <Suspense
-            fallback={<div className="animate-pulse h-full bg-primary-50" />}
+            fallback={<div className="animate-pulse h-screen bg-gray-900" />}
           >
-            <GeometricPatterns />
+            <NeuralHero />
           </Suspense>
-        </div>
+        </section>
 
-        {/* Content container with higher z-index */}
-        <div className="relative z-10">
-          <div className="container mx-auto px-4 pt-24 pb-16 md:pt-32 md:pb-24">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-                Transform Your Organization with{" "}
-                <span className="text-primary hover:text-primary-darker">
-                  Expert Data Leadership
-                </span>
-              </h1>
-              <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-                Strategic data leadership and AI innovation for forward-thinking
-                enterprises. Get expert guidance without the full-time executive
-                cost.
-              </p>
-              <Suspense
-                fallback={
-                  <div className="animate-pulse h-24 bg-gray-100 rounded-lg mb-8" />
-                }
-              >
-                <AnimatedMetrics />
-              </Suspense>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Suspense
-                  fallback={
-                    <div className="animate-pulse h-12 w-48 bg-primary-100 rounded-md" />
-                  }
-                >
-                  <BookDiscoveryButton size="lg" variant="default" />
-                </Suspense>
-                <Button variant="default" size="lg" asChild>
-                  <Link href="/services">Explore Services</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-          <Suspense
-            fallback={<div className="animate-pulse h-32 bg-primary-50" />}
-          >
-            <NewsletterBanner />
-          </Suspense>
-          <Suspense
-            fallback={<div className="animate-pulse h-48 bg-gray-100" />}
-          >
-            <FeaturedInsight />
-          </Suspense>
+        {/* Services Section */}
+        <section id="services">
           <Suspense
             fallback={<div className="animate-pulse h-96 bg-gray-50" />}
           >
-            <EnhancedFeaturesSection />
+            <ServicesOverview />
           </Suspense>
-        </div>
+        </section>
+
+        {/* Founder Spotlight */}
+        <section id="about">
+          <Suspense
+            fallback={<div className="animate-pulse h-96 bg-white" />}
+          >
+            <FounderSpotlight />
+          </Suspense>
+        </section>
+
+        {/* CTA Section */}
+        <Suspense
+          fallback={<div className="animate-pulse h-32 bg-gray-900" />}
+        >
+          <CTASection />
+        </Suspense>
+
+        {/* Performance monitoring in development */}
+        <PerformanceMonitor />
       </main>
     </>
   );

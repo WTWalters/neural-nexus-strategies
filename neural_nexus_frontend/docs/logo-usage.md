@@ -2,10 +2,23 @@
 
 This document provides information on how to use the Neural Nexus logo throughout the application.
 
+## Brand Colors (Design System v1.0, Dec 2025)
+
+The logo uses the navy/teal design system:
+
+- Background: deep navy `#0f172a` (primary-900)
+- "N" mark: white `#FFFFFF`
+- Neural connection line: teal `#14b8a6` (accent-500)
+
+The mark itself is rendered inline by the React component below — there is no
+standalone logo image file. The legacy blue-gradient rocket logos
+(`assets/logo.svg/png/jpg`, `icon.svg`) were removed in July 2026; recover them
+from git history if ever needed.
+
 ## Available Logo Files
 
-- **SVG Logo**: `/public/assets/logo.svg` - Full SVG logo file
-- **Favicon**: `/public/favicon.svg` - SVG favicon
+- **Favicon (SVG)**: `/public/favicon.svg` - navy/teal favicon, same geometry as the component
+- **Apple touch icon (PNG)**: `/public/favicon.png` - 180×180, generated from the same design
 - **Animation CSS**: `/public/assets/logo-animation.css` - CSS for logo animations
 
 ## React Component
@@ -46,10 +59,6 @@ The logo has two animations:
 2. Pulsing neural connection line
 
 These animations are defined in the `/public/assets/logo-animation.css` file and are loaded automatically by the Logo component when `showAnimation` is true.
-
-## Preview
-
-You can preview the logo with animations at `/logo-preview.html` in the browser.
 
 ## Implementation Examples
 
