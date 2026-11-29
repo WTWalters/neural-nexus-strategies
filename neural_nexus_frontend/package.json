@@ -7,18 +7,17 @@
     "build": "next build",
     "start": "serve out -l tcp://0.0.0.0:${PORT:-3000}"
   },
+  "//": "Build tooling lives in dependencies: Railway sets NODE_ENV=production, so npm ci skips devDependencies.",
   "dependencies": {
-    "next": "14.2.35",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "serve": "^14.2.4"
-  },
-  "devDependencies": {
     "@types/node": "^20.11.20",
     "@types/react": "^18.2.58",
     "@types/react-dom": "^18.2.19",
     "autoprefixer": "^10.4.17",
+    "next": "14.2.35",
     "postcss": "^8.4.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "serve": "^14.2.4",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.3.3"
   }
